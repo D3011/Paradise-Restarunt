@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paradise Restaurant – Perundurai's Finest Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2133;
+  --navy-deep: #0d1420;
+  --beige: #f4efe6;
+  --cream: #faf8f4;
+  --gold: #c5883a;
+  --gold-light: #e0a85a;
+  --gold-pale: rgba(197,136,58,0.12);
+  --charcoal: #2c3344;
+  --muted: #778099;
+  --white: #ffffff;
+  --border: rgba(0,0,0,0.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ── STICKY CTA ── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;display:flex;z-index:900;box-shadow:0 -2px 24px rgba(0,0,0,.35)}
+.sticky-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:15px 8px;font-size:13.5px;font-weight:500;letter-spacing:.04em;text-decoration:none;transition:filter .2s}
+.sticky-bar a:hover{filter:brightness(1.1)}
+.s-call{background:var(--gold);color:#fff}
+.s-dir{background:var(--navy);color:rgba(255,255,255,.9)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;z-index:800;background:linear-gradient(to bottom,rgba(13,20,32,.92),transparent);transition:background .3s}
+nav.scrolled{background:rgba(13,20,32,.97);backdrop-filter:blur(10px)}
+.nav-brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.nav-brand-name{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;letter-spacing:.06em}
+.nav-brand-name span{color:var(--gold)}
+.nav-brand-sub{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12.5px;letter-spacing:.06em;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:#fff;padding:8px 18px;border-radius:5px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.04em;transition:background .2s}
+.nav-cta:hover{background:var(--gold-light)}
+@media(max-width:640px){.nav-links,.nav-cta{display:none}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--navy-deep)}
+.hero-img{position:absolute;inset:0;background-image:url('https://lh3.googleusercontent.com/places/ANXAkqFV-CxyDZcUWQWyawkBpPjaJGLzMfkJ8DNaaOgJyzetF-9tFFLcGv8Cpioatn8t5C6r3leeDtkQsbyVIrCloc5tbfPBlUjvqpA=s4800-w900-h700');background-size:cover;background-position:center;opacity:.72}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,20,32,1) 0%,rgba(13,20,32,.55) 35%,rgba(13,20,32,.1) 65%,transparent 100%),radial-gradient(ellipse at 80% 20%,rgba(197,136,58,.12) 0%,transparent 55%)}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(197,136,58,.07) 1px,transparent 1px);background-size:32px 32px}
+.hero-content{position:relative;z-index:2;padding:0 26px 96px;animation:riseUp .9s cubic-bezier(.22,1,.36,1) both}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:5px 13px;font-size:11px;letter-spacing:.07em}
+.badge-rating{background:rgba(197,136,58,.18);border:1px solid rgba(197,136,58,.35);color:var(--gold-light)}
+.badge-halal{background:rgba(30,120,60,.2);border:1px solid rgba(30,180,80,.3);color:#5de890}
+.badge-fav{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+h1.htitle{font-size:clamp(44px,12vw,82px);line-height:1.02;color:#fff;margin-bottom:16px;font-weight:400}
+h1.htitle em{color:var(--gold);font-style:italic}
+.hsub{font-size:14.5px;color:rgba(255,255,255,.58);line-height:1.8;max-width:340px;margin-bottom:34px;font-weight:300}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-g{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;padding:14px 26px;border-radius:6px;text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.04em;transition:background .2s,transform .15s}
+.btn-g:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);padding:14px 26px;border-radius:6px;text-decoration:none;font-size:13.5px;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-indicator{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,.28);font-size:10px;letter-spacing:.12em;animation:bobble 2.4s ease-in-out infinite}
+.scroll-indicator::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,rgba(197,136,58,.5),transparent)}
+
+/* ── PHOTO STRIP ── */
+.photo-strip{background:var(--navy-deep);padding:0;display:flex;height:300px;overflow:hidden}
+.psi{flex:1;overflow:hidden;position:relative;cursor:pointer}
+.psi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.psi:hover img{transform:scale(1.07)}
+.psi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,20,32,.5),transparent);opacity:0;transition:opacity .3s}
+.psi:hover .psi-ov{opacity:1}
+
+/* ── SECTION BASE ── */
+section{padding:76px 26px}
+.slabel{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px}
+.slabel.c{text-align:center}
+.sorn{text-align:center;font-size:18px;letter-spacing:10px;color:var(--gold);opacity:.35;margin:6px 0 28px}
+.stitle{font-size:clamp(28px,7vw,46px);line-height:1.12;color:var(--navy);margin-bottom:18px}
+.stitle em{color:var(--gold);font-style:italic}
+.stitle.light{color:#fff}
+.stitle.c{text-align:center}
+
+/* ── ABOUT ── */
+.about{background:var(--navy-deep);color:#fff;position:relative;overflow:hidden}
+.about-deco{position:absolute;top:-60px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(197,136,58,.12),transparent 70%);pointer-events:none}
+.about-body{display:grid;gap:40px;margin-top:30px}
+.about-text p{font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.65);margin-bottom:14px;font-weight:300}
+.cuisines{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ctag{padding:5px 13px;border-radius:100px;font-size:11px;letter-spacing:.06em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(197,136,58,.2);border-radius:10px;padding:18px 12px;text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold);line-height:1}
+.stat-l{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.06em;margin-top:5px}
+
+/* ── MENU ── */
+.menu-sec{background:var(--beige)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.mc{border-radius:14px;overflow:hidden;position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:transform .3s,box-shadow .3s;background:#1a2133}
+.mc:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.mc-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s ease}
+.mc:hover .mc-bg{transform:scale(1.07)}
+.mc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,15,25,.93) 0%,rgba(10,15,25,.55) 50%,rgba(10,15,25,.15) 100%);transition:background .3s}
+.mc:hover .mc-overlay{background:linear-gradient(to top,rgba(10,15,25,.97) 0%,rgba(10,15,25,.62) 55%,rgba(10,15,25,.2) 100%)}
+.mc-body{position:relative;z-index:2;padding:18px 16px 16px}
+.mc.wide{grid-column:span 2;min-height:240px}
+.mc-tag{display:inline-block;background:rgba(197,136,58,.3);border:1px solid rgba(197,136,58,.5);color:var(--gold-light);font-size:9.5px;letter-spacing:.07em;padding:3px 10px;border-radius:100px;margin-bottom:9px}
+.mc-icon{font-size:20px;margin-bottom:6px;display:block}
+.mc-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff;margin-bottom:5px;line-height:1.2}
+.mc.wide .mc-name{font-size:22px}
+.mc-desc{font-size:11px;color:rgba(255,255,255,.62);line-height:1.6;margin-bottom:10px}
+.mc-price{font-size:13px;font-weight:500;color:var(--gold-light);letter-spacing:.03em}
+
+/* ── WHY ── */
+.why{background:var(--cream)}
+.benefits{display:grid;gap:14px;margin-top:36px}
+.bcard{display:flex;gap:18px;align-items:flex-start;padding:22px 20px;background:var(--white);border-radius:14px;border:1px solid var(--border);transition:box-shadow .2s}
+.bcard:hover{box-shadow:0 6px 22px rgba(0,0,0,.07)}
+.bicon{width:46px;height:46px;background:var(--gold-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.btitle{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--navy);margin-bottom:5px}
+.bdesc{font-size:12.5px;color:var(--muted);line-height:1.75}
+
+/* ── TESTIMONIALS ── */
+.testi{background:var(--navy-deep);overflow:hidden}
+.testi-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:28px 0 12px;scrollbar-width:none}
+.testi-scroll::-webkit-scrollbar{display:none}
+.tc{flex:0 0 min(296px,78vw);scroll-snap-align:start;background:rgba(255,255,255,.05);border:1px solid rgba(197,136,58,.2);border-radius:14px;padding:26px 20px}
+.tc-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+.tc-quote{font-family:'Cormorant Garamond',serif;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.82);margin-bottom:18px;font-style:italic}
+.tc-name{font-size:12px;color:var(--gold);font-weight:500}
+.tc-role{font-size:10.5px;color:rgba(255,255,255,.3);margin-top:2px}
+.testi-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.tdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:background .2s}
+.tdot.on{background:var(--gold)}
+
+/* ── GALLERY ── */
+.gallery-sec{background:var(--beige);padding-bottom:56px}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.gi{border-radius:10px;overflow:hidden;position:relative;background:var(--navy);cursor:pointer}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gi:hover img{transform:scale(1.05)}
+.gi:first-child{grid-column:span 2;height:320px}
+.gi:not(:first-child){height:200px}
+.gi-label{position:absolute;bottom:10px;left:12px;font-family:'Cormorant Garamond',serif;color:#fff;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,20,32,.55),transparent 55%)}
+
+/* ── CONTACT ── */
+.contact{background:var(--white)}
+.contact-cards{display:grid;gap:12px;margin-top:36px}
+.ccard{display:flex;align-items:flex-start;gap:15px;padding:20px 18px;border:1px solid var(--border);border-radius:12px}
+.cicon{width:42px;height:42px;background:var(--gold-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.clabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.cval{font-size:14.5px;color:var(--navy);font-weight:500;line-height:1.5}
+.cval a{color:var(--gold);text-decoration:none}
+.map-box{border-radius:14px;overflow:hidden;margin-top:22px;height:200px;position:relative;background:var(--navy)}
+.map-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--navy),#243050)}
+.map-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(197,136,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(197,136,58,.07) 1px,transparent 1px);background-size:28px 28px}
+.map-pin{font-size:32px;position:relative}
+.map-addr{font-size:12px;color:rgba(255,255,255,.55);text-align:center;padding:0 20px;position:relative}
+.map-btn{position:relative;background:var(--gold);color:#fff;padding:9px 22px;border-radius:6px;text-decoration:none;font-size:12.5px;font-weight:500}
+
+/* ── FOOTER ── */
+footer{background:var(--navy-deep);padding:48px 26px 100px;text-align:center}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;margin-bottom:4px}
+.foot-brand span{color:var(--gold)}
+.foot-tag{font-size:12px;color:rgba(255,255,255,.35);margin-bottom:24px}
+.foot-rating{display:inline-flex;align-items:center;gap:7px;background:rgba(197,136,58,.1);border:1px solid rgba(197,136,58,.2);border-radius:100px;padding:5px 14px;font-size:12.5px;color:var(--gold-light);margin-bottom:24px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:24px}
+.foot-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:12.5px;transition:color .2s}
+.foot-links a:hover{color:var(--gold)}
+.foot-div{width:36px;height:1px;background:rgba(197,136,58,.25);margin:20px auto}
+.foot-info{font-size:11.5px;color:rgba(255,255,255,.25);line-height:2}
+
+/* ── ANIMATIONS ── */
+@keyframes riseUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bobble{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.fi{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+.fi:nth-child(2){transition-delay:.1s}
+.fi:nth-child(3){transition-delay:.18s}
+.fi:nth-child(4){transition-delay:.26s}
+.fi:nth-child(5){transition-delay:.34s}
+.fi:nth-child(6){transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-brand" href="#">
+    <span class="nav-brand-name"><span>Paradise</span> Restaurant</span>
+    <span class="nav-brand-sub">Perundurai · Halal Certified</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:+917592955559" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="badge badge-rating">★ 4.1 · 655 Reviews</span>
+      <span class="badge badge-halal">✓ Halal Certified</span>
+      <span class="badge badge-fav">🏪 Perundurai's Favourite</span>
+    </div>
+    <h1 class="htitle">
+      Where Every<br>Bite Feels Like<br><em>Paradise</em>
+    </h1>
+    <p class="hsub">
+      Smoky BBQ, fragrant Biryani, silky Nool Parotta — crafted fresh daily for families across Perundurai. Dine in, take away, or get it delivered.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:+917592955559" class="btn-g">📞 Call Now</a>
+      <a href="#menu" class="btn-ghost">Explore Menu →</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">SCROLL</div>
+</section>
+
+<!-- REAL PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="psi">
+    <img src="https://lh3.googleusercontent.com/places/ANXAkqEB-wyiSFcUt61QDqy6Qb9lcvuxlWK9n4M-iusAtCffs8RGjnCcFX21QJmupTUOYVhJtz5DpJlPbc3o7CmktfYHJi1Y3pGp7_c=s4800-w400-h300" alt="Paradise Restaurant">
+    <div class="psi-ov"></div>
+  </div>
+  <div class="psi">
+    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHH4U1VYyCFvrAzra1FqWQK-gtMVmLbH3vuLR6tal6eZ715Rv5wbSEoAy7wOH9haUZZkHytF1ZUH_dJjXy64IQYTuj2MHEcs-tivs6FcaU2Itu8Btk-_MrhT2cRmaxMZd1Fe2LNjfTZnHg7nxrU_284-w=s4800-w400-h300" alt="Food at Paradise">
+    <div class="psi-ov"></div>
+  </div>
+  <div class="psi">
+    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHvsFsMEYWTorwWIMrJR1AZ94UfIGgafJZekYLh1Od5wbpgaMcw_Bo1p0U6V8SfCegS1W27DBDNcM4W7c8d-SdcmE7SfKUTtENB4RkmTIP-wpwHOUFoeQTba_rxLRqZCitRMY-NysuFS_ufqanOwBJzJA=s4800-w400-h300" alt="Dishes">
+    <div class="psi-ov"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-deco"></div>
+  <p class="slabel">Our Story</p>
+  <div class="sorn">✦ ✦ ✦</div>
+  <h2 class="stitle light">More Than a Meal —<br><em>A Memory</em></h2>
+  <div class="about-body">
+    <div class="about-text fi">
+      <p>Nestled opposite Perundurai's Sunday Market, Paradise Restaurant was born from a belief that great food should be accessible to everyone. Since opening, we've become the area's most trusted family dining destination — where birthdays are celebrated, deals are sealed, and everyday dinners become something special.</p>
+      <p>Our kitchen masters bold flavours across multiple cuisines — from South Indian classics to North Indian curries, Chinese stir-fries to premium BBQ. Every dish is prepared fresh daily, using quality ingredients. Halal-certified, family-friendly, and always honest on price. Just 0.6 km from Perundurai Railway Station.</p>
+      <div class="cuisines">
+        <span class="ctag">South Indian</span>
+        <span class="ctag">North Indian</span>
+        <span class="ctag">Chinese</span>
+        <span class="ctag">Biryani</span>
+        <span class="ctag">BBQ &amp; Grills</span>
+        <span class="ctag">Seafood</span>
+        <span class="ctag">Desserts</span>
+      </div>
+    </div>
+    <div class="stats-row fi">
+      <div class="stat"><div class="stat-n">4.1★</div><div class="stat-l">Google Rating</div></div>
+      <div class="stat"><div class="stat-n">655+</div><div class="stat-l">Reviews</div></div>
+      <div class="stat"><div class="stat-n">₹200</div><div class="stat-l">Starting Price</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <p class="slabel">What We Serve</p>
+  <div class="sorn">✦ ✦ ✦</div>
+  <h2 class="stitle">Fan <em>Favourites</em></h2>
+  <div class="menu-grid">
+
+    <div class="mc wide fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=900&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <div class="mc-tag">⭐ MUST TRY · SIGNATURE DISH</div>
+        <span class="mc-icon">🍗</span>
+        <div class="mc-name">Chicken Pollichathu</div>
+        <div class="mc-desc">Our most celebrated dish — marinated chicken wrapped in banana leaf and slow-cooked to deliver unmatched depth. Guests call it "outstanding" in review after review.</div>
+        <div class="mc-price">₹280 – ₹350</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🍛</span>
+        <div class="mc-name">Al Faham Biryani</div>
+        <div class="mc-desc">Fragrant masala rice with tender chicken. Every grain tells a story.</div>
+        <div class="mc-price">₹180 – ₹260</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🐟</span>
+        <div class="mc-name">Fish BBQ</div>
+        <div class="mc-desc">Fresh catch, perfectly seasoned and char-grilled to juicy perfection.</div>
+        <div class="mc-price">₹220 – ₹320</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🫓</span>
+        <div class="mc-name">Nool Parotta</div>
+        <div class="mc-desc">"Wowww" — say regulars. Gossamer thin, buttery, impossibly fluffy layers.</div>
+        <div class="mc-price">₹40 – ₹60</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🍢</span>
+        <div class="mc-name">Chill Mill Kebab</div>
+        <div class="mc-desc">"Ultimate." Tender, spiced, and grilled to a smoky irresistible finish.</div>
+        <div class="mc-price">₹160 – ₹200</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1602491453631-e2a5ad90a131?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🍖</span>
+        <div class="mc-name">Dragon Honey BBQ</div>
+        <div class="mc-desc">Well-cooked, juicy chicken glazed in a sticky honey BBQ sauce.</div>
+        <div class="mc-price">₹260 – ₹360</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1561651823-34feb02250e4?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🌯</span>
+        <div class="mc-name">Shawarma</div>
+        <div class="mc-desc">Spiced, slow-roasted meat wrapped with fresh vegetables and sauce.</div>
+        <div class="mc-price">₹80 – ₹120</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🍚</span>
+        <div class="mc-name">Chicken 65 &amp; Fried Rice</div>
+        <div class="mc-desc">Crispy Chicken 65 paired with wok-tossed fried rice — a crowd classic.</div>
+        <div class="mc-price">₹140 – ₹220</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🫧</span>
+        <div class="mc-name">Falooda &amp; Muskmelon Juice</div>
+        <div class="mc-desc">Cool, sweet — the perfect finale to your Paradise experience.</div>
+        <div class="mc-price">₹60 – ₹120</div>
+      </div>
+    </div>
+
+    <div class="mc fi">
+      <div class="mc-bg" style="background-image:url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80')"></div>
+      <div class="mc-overlay"></div>
+      <div class="mc-body">
+        <span class="mc-icon">🍞</span>
+        <div class="mc-name">Aloo Paratha &amp; Butter Naan</div>
+        <div class="mc-desc">Butter-rich stuffed parathas and soft Naans — "bestu!" say regulars.</div>
+        <div class="mc-price">₹50 – ₹90</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <p class="slabel">Why Paradise</p>
+  <div class="sorn">✦ ✦ ✦</div>
+  <h2 class="stitle">Five Reasons Families<br><em>Choose Us</em></h2>
+  <div class="benefits">
+    <div class="bcard fi"><div class="bicon">🔥</div><div><div class="btitle">Bold, Authentic Flavours</div><div class="bdesc">South Indian, North Indian, Chinese, BBQ, Seafood — every dish made fresh from quality ingredients. No shortcuts, just real food cooked with love.</div></div></div>
+    <div class="bcard fi"><div class="bicon">✅</div><div><div class="btitle">100% Halal Certified</div><div class="bdesc">Every ingredient, every dish — fully Halal. The whole family dines with complete peace of mind, always.</div></div></div>
+    <div class="bcard fi"><div class="bicon">😊</div><div><div class="btitle">Warm, Courteous Service</div><div class="bdesc">Reviewers call our staff "courteous" and "attentive." From first hello to final bite, you'll feel genuinely welcomed — not just served.</div></div></div>
+    <div class="bcard fi"><div class="bicon">💰</div><div><div class="btitle">Pocket-Friendly &amp; Free Parking</div><div class="bdesc">Premium taste at honest prices — ₹200–400 per head. Ample free parking available so the whole group can come without a worry.</div></div></div>
+    <div class="bcard fi"><div class="bicon">🚗</div><div><div class="btitle">Dine-In, Drive-Through &amp; Delivery</div><div class="bdesc">Sit down for a full experience, grab and go, or order no-contact delivery to your door. Paradise fits your lifestyle.</div></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="reviews">
+  <p class="slabel c">What Guests Say</p>
+  <div class="sorn" style="color:rgba(197,136,58,.4)">✦ ✦ ✦</div>
+  <h2 class="stitle light c">655 Voices,<br><em>One Verdict</em></h2>
+  <div class="testi-scroll" id="tscroll">
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-quote">"Biryani had amazing taste and flavorful masala. Fish BBQ was fresh and juicy. Chicken grilled perfectly with a nice smoky taste. A satisfying experience within a great price range."</p>
+      <div class="tc-name">Rajasekar M</div><div class="tc-role">Local Guide · 36 reviews · 90 photos</div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-quote">"Excellent food, good service and great ambience. Pocket-friendly pricing and courteous staff. Chicken Pollichathu is outstanding — a must try. Nool Parotta is wowww."</p>
+      <div class="tc-name">Siva Kumar</div><div class="tc-role">Local Guide · 841 reviews · 4,779 photos</div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-quote">"We had dinner at Paradise. The ambience was pleasant, the service was attentive, and the food was delicious. Overall a great dining experience!"</p>
+      <div class="tc-name">Verified Diner</div><div class="tc-role">Restaurant Guru Review</div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-quote">"Dragon Honey BBQ — well cooked and juicy. Parotta soft and good. Best customer service available in this area. Good food and good ambience."</p>
+      <div class="tc-name">Happy Guest</div><div class="tc-role">Google Review</div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-quote">"Very good food from starters to desserts. Chill Mill Kebab is ultimate. Food quality is way ahead — tasty and healthy."</p>
+      <div class="tc-name">Satisfied Customer</div><div class="tc-role">Google Review</div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★☆</div>
+      <p class="tc-quote">"Fried rice and Al Faham chicken biryani taste so good. Chicken 65 average. Nool parotta must try. Aloo paratha is bestu!"</p>
+      <div class="tc-name">Sathyanathan E</div><div class="tc-role">Yappe.in Review</div>
+    </div>
+  </div>
+  <div class="testi-dots" id="tdots">
+    <div class="tdot on"></div><div class="tdot"></div><div class="tdot"></div>
+    <div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>
+  </div>
+</section>
+
+<!-- GALLERY — real photos -->
+<section class="gallery-sec" id="gallery">
+  <p class="slabel">Gallery</p>
+  <div class="sorn">✦ ✦ ✦</div>
+  <h2 class="stitle">A Feast for<br><em>the Eyes</em></h2>
+  <div class="gallery-grid">
+    <div class="gi fi">
+      <img src="https://lh3.googleusercontent.com/places/ANXAkqFV-CxyDZcUWQWyawkBpPjaJGLzMfkJ8DNaaOgJyzetF-9tFFLcGv8Cpioatn8t5C6r3leeDtkQsbyVIrCloc5tbfPBlUjvqpA=s4800-w900-h500" alt="Paradise Restaurant ambience" loading="lazy">
+      <div class="gi-ov"></div><span class="gi-label">The Paradise Experience</span>
+    </div>
+    <div class="gi fi">
+      <img src="https://lh3.googleusercontent.com/places/ANXAkqEB-wyiSFcUt61QDqy6Qb9lcvuxlWK9n4M-iusAtCffs8RGjnCcFX21QJmupTUOYVhJtz5DpJlPbc3o7CmktfYHJi1Y3pGp7_c=s4800-w400-h400" alt="Interior" loading="lazy">
+      <div class="gi-ov"></div><span class="gi-label">Stunning Interiors</span>
+    </div>
+    <div class="gi fi">
+      <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHH4U1VYyCFvrAzra1FqWQK-gtMVmLbH3vuLR6tal6eZ715Rv5wbSEoAy7wOH9haUZZkHytF1ZUH_dJjXy64IQYTuj2MHEcs-tivs6FcaU2Itu8Btk-_MrhT2cRmaxMZd1Fe2LNjfTZnHg7nxrU_284-w=s4800-w400-h400" alt="Food" loading="lazy">
+      <div class="gi-ov"></div><span class="gi-label">Fresh Every Day</span>
+    </div>
+    <div class="gi fi">
+      <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNEthxlSF8MkvlPqQSNzr2iFvTYZbywkzA6lBDx7LGemXbGEoxQKg913JP5FWUyyM9Yv8mIqAM8D0aKY9nrUfoEmen1eKSV9VVIxdcMysRcVB6LUXzWqhdznjp9LhHvGga5kifHfIeUWwlrYSg=s4800-w400-h400" alt="Signature Dishes" loading="lazy">
+      <div class="gi-ov"></div><span class="gi-label">Signature Dishes</span>
+    </div>
+    <div class="gi fi">
+      <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHvsFsMEYWTorwWIMrJR1AZ94UfIGgafJZekYLh1Od5wbpgaMcw_Bo1p0U6V8SfCegS1W27DBDNcM4W7c8d-SdcmE7SfKUTtENB4RkmTIP-wpwHOUFoeQTba_rxLRqZCitRMY-NysuFS_ufqanOwBJzJA=s4800-w400-h400" alt="Family dining" loading="lazy">
+      <div class="gi-ov"></div><span class="gi-label">Family Dining</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="slabel">Find Us</p>
+  <div class="sorn">✦ ✦ ✦</div>
+  <h2 class="stitle">Visit <em>Paradise</em></h2>
+  <div class="contact-cards">
+    <div class="ccard fi"><div class="cicon">📍</div><div><div class="clabel">Address</div><div class="cval">Erode – Perundurai Rd, opposite Sunday market,<br>Perundurai, Tamil Nadu 638052</div></div></div>
+    <div class="ccard fi"><div class="cicon">📞</div><div><div class="clabel">Phone</div><div class="cval"><a href="tel:+917592955559">075929 55559</a></div></div></div>
+    <div class="ccard fi"><div class="cicon">🕐</div><div><div class="clabel">Hours</div><div class="cval">Open Daily — 12:00 PM to 10:30 PM</div></div></div>
+    <div class="ccard fi"><div class="cicon">🚗</div><div><div class="clabel">Options</div><div class="cval">Dine-In · Drive-Through · No-Contact Delivery<br><span style="font-size:12px;color:var(--muted);font-weight:400">Ample free parking · 0.6 km from Railway Station</span></div></div></div>
+  </div>
+  <div class="map-box">
+    <div class="map-ov">
+      <div class="map-grid-bg"></div>
+      <div class="map-pin">📍</div>
+      <div class="map-addr">Paradise Restaurant · Perundurai<br>Opposite Sunday Market, Tamil Nadu 638052</div>
+      <a href="https://maps.google.com/?cid=9565030664526172264" target="_blank" class="map-btn">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand"><span>Paradise</span> Restaurant</div>
+  <div class="foot-tag">Perundurai's Most Loved · Halal Certified · Family Dining</div>
+  <div class="foot-rating">★ 4.1 Google Rating · 655+ Happy Guests</div>
+  <div class="foot-links">
+    <a href="#about">About</a><a href="#menu">Menu</a><a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a><a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a><a href="tel:+917592955559">Call Now</a>
+  </div>
+  <div class="foot-div"></div>
+  <div class="foot-info">
+    Erode – Perundurai Rd, opposite Sunday Market, Perundurai TN 638052<br>
+    📞 075929 55559 &nbsp;·&nbsp; Open 12 PM – 10:30 PM Daily &nbsp;·&nbsp; Free Parking<br><br>
+    © 2025 Paradise Restaurant. All rights reserved.
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <a href="tel:+917592955559" class="s-call">📞 Call Now</a>
+  <a href="https://maps.google.com/?cid=9565030664526172264" target="_blank" class="s-dir">📍 Get Directions</a>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), {passive:true});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+const ts = document.getElementById('tscroll');
+const dots = document.querySelectorAll('.tdot');
+ts.addEventListener('scroll', () => {
+  const idx = Math.round(ts.scrollLeft / (ts.scrollWidth / dots.length));
+  dots.forEach((d,i) => d.classList.toggle('on', i === idx));
+}, {passive:true});
+</script>
+</body>
+</html>
